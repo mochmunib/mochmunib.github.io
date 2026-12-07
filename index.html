@@ -3,43 +3,228 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Quantumbox — Game Kata Indonesia</title>
-  <meta name="description" content="Quantumbox membuat game kata dan tebak kata bahasa Indonesia yang ringan, bisa dimainkan offline, dan tanpa akun.">
+  <title>Quantumbox — Pengembang Game Android</title>
+  <meta name="description" content="Quantumbox adalah pengembang game Android dari Bali: Kata-kata Harian, game tebak kata 80 level; dan Prism Panic, arcade neon satu jari.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://mochmunib.github.io/">
+  <link rel="icon" href="/kata-harian/assets/icon-512.png">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="id_ID">
   <meta property="og:site_name" content="Quantumbox">
-  <meta property="og:title" content="Quantumbox — Game Kata Indonesia">
-  <meta property="og:description" content="Game kata dan tebak kata bahasa Indonesia yang ringan, offline, dan tanpa akun.">
+  <meta property="og:title" content="Quantumbox — Pengembang Game Android">
+  <meta property="og:description" content="Game ringan buatan Quantumbox: Kata-kata Harian dan Prism Panic.">
   <meta property="og:url" content="https://mochmunib.github.io/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://mochmunib.github.io/kata-harian/assets/feature-graphic.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quantumbox — Pengembang Game Android">
+  <meta name="twitter:description" content="Kata-kata Harian dan Prism Panic: game ringan, cepat dimainkan, dari Bali.">
   <style>
-    :root { color-scheme: light; }
-    body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; max-width: 760px; margin: 0 auto; padding: 40px 20px; line-height: 1.65; color: #1f2937; }
-    h1 { color: #1e3a8a; margin-bottom: 8px; }
-    h2 { color: #1e3a8a; }
-    a { color: #1d4ed8; }
-    .lead { font-size: 18px; color: #374151; }
-    .card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; margin: 20px 0; }
-    footer { margin-top: 40px; font-size: 14px; color: #6b7280; }
+    :root{--ink:#141d33;--muted:#5a6680;--blue:#1e3a8a;--blue2:#3b5bdb;--accent:#f59e0b;--pink:#ec4899;--card:#fff;--line:#e2e8f8;--shadow:0 18px 45px rgba(15,23,63,.14)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#f3f6ff;line-height:1.65}
+    a{color:var(--blue2)}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .topbar-inner{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:900}
+    .brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;background:linear-gradient(135deg,var(--blue),var(--pink));box-shadow:0 8px 20px rgba(30,58,138,.25)}
+    .nav{display:flex;gap:18px;align-items:center;font-weight:650}
+    .nav a{text-decoration:none;color:var(--muted)}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:750;background:var(--blue);color:#fff!important;box-shadow:0 8px 20px rgba(30,58,138,.22)}
+    .btn.ghost{background:#fff;color:var(--blue)!important;border:1px solid #d7e0f5;box-shadow:none}
+    .btn.accent{background:var(--accent);color:#231603!important}
+    .hero{color:#fff;background:radial-gradient(900px 480px at 12% -10%,#60a5fa 0,transparent 58%),radial-gradient(760px 460px at 92% 0,#f472b6 0,transparent 52%),linear-gradient(135deg,#101d45,#1e3a8a 55%,#312e81)}
+    .hero-inner{max-width:1120px;margin:0 auto;padding:70px 20px 58px;text-align:center}
+    .eyebrow{display:inline-block;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);font-size:13px;font-weight:750;text-transform:uppercase;letter-spacing:.05em}
+    h1{font-size:clamp(38px,7vw,68px);line-height:1.02;margin:18px auto 14px;max-width:860px}
+    .hero p{max-width:760px;margin:0 auto 26px;color:#dbeafe;font-size:19px}
+    .hero-cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:-34px auto 0}
+    .stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;box-shadow:0 10px 26px rgba(30,58,138,.08)}
+    .stat b{display:block;font-size:26px;color:var(--blue)}
+    section{padding:56px 0 6px}
+    h2{font-size:clamp(27px,4vw,38px);margin:0 0 8px;color:var(--blue)}
+    .sub{color:var(--muted);max-width:760px;margin:0 0 26px}
+    .games{display:grid;gap:26px}
+    .game{background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}
+    .game-head{display:grid;grid-template-columns:1.05fr .95fr;min-height:330px}
+    .game-copy{padding:32px}
+    .game-title{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+    .game-title img{width:62px;height:62px;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+    .game-title h3{font-size:30px;margin:0;line-height:1.1}
+    .game-title small{display:block;color:var(--muted);font-weight:650}
+    .game-copy p{color:var(--muted);margin:0 0 16px}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+    .tag{background:#eef3ff;color:var(--blue);border:1px solid #dbe6ff;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:700}
+    .game-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .game-art{position:relative;min-height:280px;background:#101736}
+    .game-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 18px 18px;background:#fff}
+    .shots figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#eef2ff}
+    .shots img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover}
+    .shots.portrait img{aspect-ratio:9/12}
+    .about{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 10px 26px rgba(30,58,138,.07)}
+    .panel h3{margin-top:0;color:var(--blue)}
+    .panel p{color:var(--muted)}
+    .values{display:grid;gap:12px}
+    .value{display:flex;gap:12px;align-items:flex-start}
+    .value span{width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:grid;place-items:center;background:#eef3ff;font-size:19px}
+    .value b{display:block;color:var(--ink)}
+    .value p{margin:0}
+    footer{margin-top:58px;border-top:1px solid var(--line);padding:26px 0 42px;color:var(--muted);font-size:14px}
+    .footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+    @media (max-width:900px){
+      .game-head{grid-template-columns:1fr}
+      .game-art{min-height:230px}
+      .shots{grid-template-columns:1fr 1fr}
+      .stats{grid-template-columns:1fr 1fr}
+      .about{grid-template-columns:1fr}
+      .nav a:not(.btn){display:none}
+    }
+    @media (max-width:540px){.shots{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.game-copy{padding:24px}}
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Quantumbox",
+    "url": "https://mochmunib.github.io/",
+    "email": "munib.bali@gmail.com",
+    "founder": { "@type": "Person", "name": "Moch. Munib" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Jembrana", "addressRegion": "Bali", "addressCountry": "ID" },
+    "sameAs": [
+      "https://play.google.com/store/apps/developer?id=Quantumbox",
+      "https://play.google.com/store/apps/details?id=com.quantumbox.kataharian",
+      "https://play.google.com/store/apps/details?id=com.quantumbox.prismpanic"
+    ]
+  }
+  </script>
 </head>
 <body>
-  <h1>Quantumbox</h1>
-  <p class="lead">Game kata dan tebak kata bahasa Indonesia yang ringan, bisa dimainkan offline, dan tanpa akun.</p>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./"><span class="brand-mark">Q</span> Quantumbox</a>
+      <nav class="nav" aria-label="Navigasi developer">
+        <a href="#games">Game</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#kontak">Kontak</a>
+        <a class="btn" href="https://play.google.com/store/apps/developer?id=Quantumbox">Google Play</a>
+      </nav>
+    </div>
+  </header>
 
-  <h2>Game</h2>
-  <div class="card">
-    <h3>Kata-kata Harian</h3>
-    <p>Game tebak kata Indonesia 5–6 huruf dengan 80 level, petunjuk, skor, statistik, dan streak.</p>
-    <p><a href="/kata-harian/">Lihat halaman Kata-kata Harian</a> · <a href="https://play.google.com/store/apps/details?id=com.quantumbox.kataharian">Google Play</a></p>
-  </div>
+  <main>
+    <div class="hero">
+      <div class="hero-inner">
+        <span class="eyebrow">Pengembang game indie · Bali, Indonesia</span>
+        <h1>Game ringan dengan ide yang kuat.</h1>
+        <p>Quantumbox membuat game Android yang cepat dimainkan, mudah dipelajari, dan tetap menantang — dari tebak kata harian sampai arcade neon satu jari.</p>
+        <div class="hero-cta">
+          <a class="btn accent" href="#games">Lihat game kami</a>
+          <a class="btn ghost" href="https://play.google.com/store/apps/developer?id=Quantumbox">Semua aplikasi di Google Play</a>
+        </div>
+      </div>
+    </div>
 
-  <h2>Developer</h2>
-  <p>Dikembangkan oleh Moch. Munib di Jembrana, Bali. Kontak: <a href="mailto:munib.bali@gmail.com">munib.bali@gmail.com</a>.</p>
-  <p><a href="/kata-harian-privacy/">Kebijakan Privasi</a></p>
+    <div class="wrap">
+      <div class="stats" aria-label="Ringkasan Quantumbox">
+        <div class="stat"><b>2</b>game di Google Play</div>
+        <div class="stat"><b>80</b>level Kata Harian</div>
+        <div class="stat"><b>12</b>stage Prism Panic</div>
+        <div class="stat"><b>Android</b>gratis dimainkan</div>
+      </div>
 
-  <footer>© 2026 Quantumbox.</footer>
+      <section id="games">
+        <h2>Game kami</h2>
+        <p class="sub">Dua game, dua gaya bermain: satu pelan dan penuh kata, satu cepat dan refleks.</p>
+        <div class="games">
+          <article class="game" id="kata-harian">
+            <div class="game-head">
+              <div class="game-copy">
+                <div class="game-title">
+                  <img src="/kata-harian/assets/icon-512.png" alt="Ikon Kata-kata Harian">
+                  <div><h3>Kata-kata Harian</h3><small>Tebak Kata · Kata / Word</small></div>
+                </div>
+                <p>Game tebak kata bahasa Indonesia 5–6 huruf dalam enam kesempatan. Buka petunjuk, kejar skor dan streak melalui 80 level yang makin menantang.</p>
+                <div class="tags"><span class="tag">80 level</span><span class="tag">5/6 huruf</span><span class="tag">Offline</span><span class="tag">Tanpa akun</span></div>
+                <div class="game-actions">
+                  <a class="btn" href="/kata-harian/">Halaman game</a>
+                  <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.quantumbox.kataharian">Google Play</a>
+                </div>
+              </div>
+              <div class="game-art"><img src="/kata-harian/assets/feature-graphic.jpg" alt="Grafis promosi Kata-kata Harian"></div>
+            </div>
+            <div class="shots portrait">
+              <figure><img src="/kata-harian/assets/screenshot-1.jpg" alt="Kata Harian level 23" loading="lazy"></figure>
+              <figure><img src="/kata-harian/assets/screenshot-2.jpg" alt="Kata Harian level 24" loading="lazy"></figure>
+              <figure><img src="/kata-harian/assets/screenshot-3.jpg" alt="Kata Harian level 27" loading="lazy"></figure>
+              <figure><img src="/kata-harian/assets/screenshot-4.jpg" alt="Kata Harian level 29" loading="lazy"></figure>
+            </div>
+          </article>
+
+          <article class="game" id="prism-panic">
+            <div class="game-head">
+              <div class="game-copy">
+                <div class="game-title">
+                  <img src="/prism-panic/icon-512.png" alt="Ikon Prism Panic">
+                  <div><h3>Prism Panic</h3><small>Arcade Neon · Satu Jari</small></div>
+                </div>
+                <p>Putar. Serap. Bertahan. Kamu adalah bola cahaya terakhir dengan tiga perisai warna; serap laser yang cocok, hindari yang salah, dan picu Fever Mode.</p>
+                <div class="tags"><span class="tag">Neon arcade</span><span class="tag">Survival</span><span class="tag">12 stage</span><span class="tag">Boss Tri-Prism</span></div>
+                <div class="game-actions">
+                  <a class="btn" href="/prism-panic/">Halaman game</a>
+                  <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.quantumbox.prismpanic">Google Play</a>
+                </div>
+              </div>
+              <div class="game-art"><img src="/prism-panic/feature-graphic-1024x500.png" alt="Grafis promosi Prism Panic"></div>
+            </div>
+            <div class="shots">
+              <figure><img src="/prism-panic/screenshot-01.jpg" alt="Prism Panic gameplay neon" loading="lazy"></figure>
+              <figure><img src="/prism-panic/screenshot-02.jpg" alt="Prism Panic perisai warna" loading="lazy"></figure>
+              <figure><img src="/prism-panic/screenshot-03.jpg" alt="Prism Panic laser warna-warni" loading="lazy"></figure>
+              <figure><img src="/prism-panic/screenshot-04.jpg" alt="Prism Panic mode bertahan" loading="lazy"></figure>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="tentang">
+        <h2>Tentang Quantumbox</h2>
+        <p class="sub">Studio kecil dari Jembrana, Bali — fokus pada game yang ringan dibuka dan selesai dalam sesi singkat.</p>
+        <div class="about">
+          <div class="panel">
+            <h3>Dibuat dengan niat sederhana</h3>
+            <p>Setiap game Quantumbox dirancang agar langsung bisa dimainkan: tanpa login yang berbelit, tanpa tutorial panjang, dan dengan kontrol yang jelas. Iklan ditempatkan pada jeda alami, bukan di tengah permainan.</p>
+            <p>Kami juga memperhatikan aksesibilitas — mode kontras, opsi kurangi kilat, dan teks yang terbaca jelas menjadi bagian dari pengalaman bermain.</p>
+          </div>
+          <div class="panel values">
+            <div class="value"><span>⚡</span><div><b>Cepat dimainkan</b><p>Satu sesi singkat untuk istirahat, atau kejar progres lebih jauh.</p></div></div>
+            <div class="value"><span>🎨</span><div><b>Visual jelas</b><p>Warna dan bentuk yang mudah dibaca, dengan umpan balik instan.</p></div></div>
+            <div class="value"><span>🔒</span><div><b>Transparan soal data</b><p>Keamanan data dan kebijakan privasi tiap game bisa dibaca terbuka.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="kontak">
+        <h2>Kontak & privasi</h2>
+        <p class="sub">Ada masukan, laporan kata, atau pertanyaan privasi? Hubungi kami.</p>
+        <div class="panel">
+          <p><strong>Email:</strong> <a href="mailto:munib.bali@gmail.com">munib.bali@gmail.com</a></p>
+          <p><strong>Kata-kata Harian:</strong> <a href="/kata-harian-privacy/">Kebijakan Privasi</a> · <a href="/kata-harian/">Halaman game</a></p>
+          <p><strong>Prism Panic:</strong> <a href="/prism-panic-privacy/">Kebijakan Privasi</a> · <a href="/prism-panic/">Halaman game</a></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Quantumbox · Moch. Munib · Jembrana, Bali</span>
+      <span>Dibuat dengan Godot · Tersedia di Google Play</span>
+    </div>
+  </footer>
 </body>
 </html>
